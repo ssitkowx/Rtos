@@ -17,17 +17,15 @@ class RtosHw final : public Rtos
         RtosHw () = default;
         ~RtosHw () = default;
 
+        MOCK_METHOD0 (Init                , void     (void));
+        MOCK_METHOD0 (DeInit              , void     (void));
         MOCK_METHOD0 (TaskDelete          , void     (void));
+        MOCK_METHOD0 (GetFreeHeapSize     , uint16_t (void));
         MOCK_METHOD1 (DelayInMs           , void     (const uint32_t));
-        MOCK_METHOD1 (TakeSemaphore       , bool     (std::string_view v_name));
-        MOCK_METHOD1 (GiveSemaphoreFromISR, bool     (std::string_view v_name));
-        MOCK_METHOD0 (GetCurrentHeapSize  , uint32_t (void));
-        MOCK_METHOD1 (GetCurrentStackSize , uint32_t (std::string_view v_name));
-        MOCK_METHOD5 (TaskCreate          , uint32_t (TaskFunctionType v_taskFuncion,
-                                                      std::string_view v_taskName,
-                                                      const uint32_t   v_stackDepth,
-                                                      const uint32_t   v_priority,
-                                                      TaskHandle       v_taskHandle));
+        MOCK_METHOD1 (TakeMutex           , bool     (std::string_view vName));
+        MOCK_METHOD1 (GiveMutex           , void     (std::string_view vName));
+        MOCK_METHOD1 (GetFreeStackSize    , uint16_t (std::string_view vTaskName));
+        MOCK_METHOD1 (GiveSemaphoreFromISR, bool     (std::string_view vName));
 };
 
 ///////////////////////////////////////////////////////////////////////////////
